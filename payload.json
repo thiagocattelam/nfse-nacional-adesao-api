@@ -1,0 +1,132 @@
+{
+  "version": "1.0.0",
+  "queries": [
+    {
+      "Query": {
+        "Commands": [
+          {
+            "SemanticQueryDataShapeCommand": {
+              "Query": {
+                "Version": 2,
+                "From": [
+                  { "Name": "f", "Entity": "AcompanhamentoNFSe", "Type": 0 }
+                ],
+                "Select": [
+                  {
+                    "Column": {
+                      "Expression": { "SourceRef": { "Source": "f" } },
+                      "Property": "UF"
+                    },
+                    "Name": "Final.UF",
+                    "NativeReferenceName": "UF"
+                  },
+                  {
+                    "Column": {
+                      "Expression": { "SourceRef": { "Source": "f" } },
+                      "Property": "NomeMunicipio"
+                    },
+                    "Name": "Final.NomeMunicipio",
+                    "NativeReferenceName": "Município"
+                  },
+                  {
+                    "Column": {
+                      "Expression": { "SourceRef": { "Source": "f" } },
+                      "Property": "StatusPersonalizado"
+                    },
+                    "Name": "Final.StatusPersonalizado",
+                    "NativeReferenceName": "Status"
+                  },
+                  {
+                    "Column": {
+                      "Expression": { "SourceRef": { "Source": "f" } },
+                      "Property": "Porte"
+                    },
+                    "Name": "Final.Porte",
+                    "NativeReferenceName": "Porte"
+                  },
+                  {
+                    "Column": {
+                      "Expression": { "SourceRef": { "Source": "f" } },
+                      "Property": "CNPJ"
+                    },
+                    "Name": "AcompanhamentoNFSe.CNPJ",
+                    "NativeReferenceName": "CNPJ"
+                  },
+                  {
+                    "Column": {
+                      "Expression": { "SourceRef": { "Source": "f" } },
+                      "Property": "AderenteAmbienteNacional"
+                    },
+                    "Name": "Final.AderenteAmbienteNacional",
+                    "NativeReferenceName": "AderenteAmbienteNacional"
+                  },
+                  {
+                    "Column": {
+                      "Expression": { "SourceRef": { "Source": "f" } },
+                      "Property": "AderenteEmissorNacional"
+                    },
+                    "Name": "Final.AderenteEmissorNacional",
+                    "NativeReferenceName": "AderenteEmissorNacional"
+                  },
+                  {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": { "SourceRef": { "Source": "f" } },
+                          "Property": "Populacao"
+                        }
+                      },
+                      "Function": 0
+                    },
+                    "Name": "Sum(Final.Populacao)",
+                    "NativeReferenceName": "População"
+                  }
+                ],
+                "OrderBy": [
+                  {
+                    "Direction": 2,
+                    "Expression": {
+                      "Aggregation": {
+                        "Expression": {
+                          "Column": {
+                            "Expression": { "SourceRef": { "Source": "f" } },
+                            "Property": "Populacao"
+                          }
+                        },
+                        "Function": 0
+                      }
+                    }
+                  }
+                ]
+              },
+              "Binding": {
+                "Primary": {
+                  "Groupings": [{ "Projections": [0, 1, 2, 3, 4, 5, 6, 7] }]
+                },
+                "DataReduction": {
+                  "DataVolume": 3,
+                  "Primary": { "Window": { "Count": 1000000 } }
+                },
+                "Version": 1
+              },
+              "ExecutionMetricsKind": 1
+            }
+          }
+        ]
+      },
+      "CacheKey": "",
+      "QueryId": "",
+      "ApplicationContext": {
+        "DatasetId": "44f48639-d352-47cf-b5b2-74745a01c92a",
+        "Sources": [
+          {
+            "ReportId": "d86dc062-28c8-452c-80f2-3da8cb616f22",
+            "VisualId": "67f642c7c6441de629d7"
+          }
+        ]
+      }
+    }
+  ],
+  "cancelQueries": [],
+  "modelId": 7121215
+}

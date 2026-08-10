@@ -1,0 +1,12 @@
+{
+  "name": "nfse-nacional-adesao-api",
+  "version": "1.0.0",
+  "description": "Cliente para consultar o relatório público de Adesão ao Ambiente Nacional de NFS-e (Power BI) e decodificar a resposta em CSV/JSON.",
+  "main": "src/client.js",
+  "scripts": {
+    "start": "node src/client.js",
+    "parse": "node src/parse.js",
+    "save": "node src/client.js > dados.json"
+  },
+  "license": "MIT"
+}
